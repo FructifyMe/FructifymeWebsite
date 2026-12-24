@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book the Ugly Spreadsheet Call · Fructify</title>
+<meta name="claude:search" content="The booking page of Mike Farley's consulting site. A visitor picks a day and time for a free 20-minute phone call and answers three short questions.">
+<link rel="canonical" href="https://www.fructifyme.com/book.html">
+<link rel="icon" href="mark.png">
+<meta property="og:image" content="https://www.fructifyme.com/share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.fructifyme.com/#business", "name": "Fructify LLC", "url": "https://www.fructifyme.com/", "email": "info@fructifyme.com", "telephone": "+1-978-880-0953", "knowsAbout": ["Smartsheet", "Google Apps Script", "Data pipelines", "Data validation", "Workflow automation", "Dashboards", "Custom web apps", "Systems integration", "AI implementation", "AI training", "Job costing", "Crew scheduling"], "logo": "https://www.fructifyme.com/logo.png", "description": "Fructify engineers the systems a business runs on: Smartsheet, Google Apps Script, data pipelines, automation, dashboards, custom apps, and AI setup and training. Danvers, Massachusetts.", "address": {"@type": "PostalAddress", "addressLocality": "Danvers", "addressRegion": "MA", "addressCountry": "US"}, "areaServed": ["North Shore, Massachusetts", "New England", "United States"], "founder": {"@id": "https://www.fructifyme.com/#mike"}}, {"@type": "Person", "@id": "https://www.fructifyme.com/#mike", "name": "Mike Farley", "jobTitle": "Systems engineer", "worksFor": {"@id": "https://www.fructifyme.com/#business"}, "sameAs": ["https://www.linkedin.com/in/farls"]}]}</script>
+<meta name="description" content="Book a free 20-minute call with Mike Farley. Bring your worst spreadsheet. If it's not worth fixing, I'll say so.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css?v=10"><style>
+/* booking page: the form in the new look */
+:root{--soft:#3a4a42;--mute:#56645c;--line:#cfd6c6}
+body{background:var(--field);color:var(--ink)}
+main .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);padding:176px clamp(20px,5vw,88px) 90px;align-items:start}
+.intro h1{font-size:clamp(42px,5.1vw,96px);margin-bottom:26px}.intro p{font-size:clamp(18px,1.4vw,22px);font-weight:500;margin-bottom:14px;max-width:44ch}
+.facts{margin-top:30px;border-top:2px solid var(--ink)}.facts div{display:flex;gap:18px;padding:13px 0;border-bottom:2px solid #14231d2e;font-size:17px;font-weight:500}.facts span:first-child{width:78px;flex:none;font-weight:800}
+.card{background:#fff;border-radius:30px;padding:clamp(22px,2.6vw,42px);box-shadow:0 30px 80px #14231d38}
+.step{font:800 21px/1.2 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em;margin-bottom:14px}.step span{font-weight:500;font-size:16px;letter-spacing:0}
+.days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;margin-bottom:22px}
+.day,.time{border:0;background:#eef1e4;color:var(--ink);cursor:pointer;font:inherit;transition:transform .2s cubic-bezier(.2,.9,.3,1.5),background .2s}.day:hover,.time:hover{transform:translateY(-3px);background:#dfe7c4}
+.day{flex:none;min-width:78px;min-height:88px;border-radius:18px;padding:8px;text-align:center;line-height:1.15}.day b{display:block;font-size:29px;font-weight:800;font-stretch:108%;letter-spacing:-.03em}.day small{font-size:14px;font-weight:600}
+.time{min-height:54px;border-radius:99px;font-size:17px;font-weight:700}.day[aria-pressed=true],.time[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+form{margin-top:28px;border-top:2px solid var(--line);padding-top:24px;display:grid;gap:16px}form[hidden]{display:none}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.3}label span{font-weight:500;color:var(--mute)}
+input,textarea{width:100%;border:2px solid var(--line);background:#fff;padding:12px 14px;font:inherit;font-size:17px;color:var(--ink);border-radius:14px}input:focus,textarea:focus{outline:3px solid var(--lime);outline-offset:0;border-color:var(--ink)}textarea{min-height:88px;resize:vertical}
+.hp{position:absolute;left:-9999px}.submit{min-height:66px;border:0;background:var(--lime);color:var(--ink);font:800 20px Archivo,sans-serif;font-stretch:108%;cursor:pointer;border-radius:99px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}.submit:hover{transform:scale(1.02)}.submit[disabled]{opacity:.6;cursor:wait}
+.note{font-size:15px;color:var(--mute);line-height:1.5}.err{background:#fde8e4;color:#8f1d1d;padding:12px 16px;font-size:16px;border-radius:12px}.done h2{font-size:clamp(32px,3.6vw,54px);margin:8px 0 16px}.empty{font-size:17px;color:var(--soft)}
+:focus-visible{outline-color:var(--ink)}
+@media(max-width:900px){main .wrap{grid-template-columns:1fr;padding-top:146px}.row{grid-template-columns:1fr}}
+@media(max-width:900px){.intro{display:contents}main .wrap{gap:0}.intro h1{margin-bottom:22px}.card{order:1;margin-bottom:34px}.intro>p,.facts{order:2}.intro>p{max-width:none}}
+</style>
+</head>
+<body>
+<header class="hd"><a class="lg" href="index.html" aria-label="Fructify. Cultivate growth, engineer success. Home"><span class="mk"><img src="mark-ink.webp" alt="" width="240" height="326"><img src="mark-bone.webp" alt="" width="240" height="326"></span><span class="wm"><b>Fructify</b><i>Cultivate growth, engineer success.</i></span></a>
+<button type="button" class="mn" aria-expanded="false" aria-controls="nv" aria-label="Menu"><i></i><i></i></button><nav id="nv" aria-label="Main"><a href="work.html">Work</a><a href="answers.html">Answers</a><a href="about.html">About</a><a class="btn" href="tel:+19788800953">Call instead</a></nav></header>
+
+<main><div class="wrap">
+<section class="intro">
+<h1>Bring your worst spreadsheet.</h1>
+<p>Twenty minutes on the phone. You tell me what it does and where it hurts. You leave knowing whether it’s worth fixing and roughly what it would take.</p>
+<p>No pitch, no follow-up sequence. If it’s not worth fixing, I’ll say so.</p>
+<div class="facts">
+<div><span>Length</span><span>20 minutes</span></div>
+<div><span>How</span><span>I call you at the number you give</span></div>
+<div><span>When</span><span>Tuesday to Friday, 9 to noon and 3 to 5, Eastern time. None of those work? Call me: <a href="tel:+19788800953">978-880-0953</a></span></div>
+<div><span>Cost</span><span>Free</span></div>
+</div>
+</section>
+
+<section class="card" aria-live="polite">
+<div id="picker">
+<div class="mono step">Pick a day</div>
+<div class="days" id="days" role="group" aria-label="Days"></div>
+<div class="mono step">Pick a time <span id="tzlabel" style="color:var(--mute)">(Eastern)</span></div>
+<div class="times" id="times" role="group" aria-label="Times"><p class="empty">Loading open times…</p></div>
+
+<form id="form" novalidate hidden>
+<div class="mono step" style="margin:0">A few details</div>
+<p class="note" id="chosen"></p>
+<div class="row">
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+<div><label for="company">Company <span>(optional)</span></label><input id="company" name="company" autocomplete="organization"></div>
+</div>
+<div class="row">
+<div><label for="phone">Phone I should call</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div><label for="email">Email for the confirmation</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+</div>
+<div><label for="business">What does your business do, and how many people work there? <span>(optional)</span></label><textarea id="business" name="business"></textarea></div>
+<div><label for="pain">What spreadsheet or process is causing the most pain?</label><textarea id="pain" name="pain" required></textarea></div>
+<div><label for="tools">What tools do you pay for today? <span>(optional: Smartsheet, Google Workspace, Microsoft 365, other)</span></label><input id="tools" name="tools"></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div id="error" class="err" role="alert" hidden></div>
+<button class="submit" id="submit" type="submit">Book the call</button>
+<p class="note">I use these answers to prepare for the call and nothing else. Prefer email? <a href="mailto:info@fructifyme.com">info@fructifyme.com</a></p>
+</form>
+</div>
+
+<div id="done" class="done" hidden>
+<div class="mono step">You’re booked</div>
+<h2 id="doneWhen"></h2>
+<p style="font-size:17px;line-height:1.55;color:var(--soft)">I’ll call you at <b id="donePhone"></b>. A confirmation with an add-to-calendar file is on its way to <b id="doneEmail"></b>. Need to move it? Reply to that email.</p>
+</div>
+</section>
+</div></main>
+<footer><div class="fb"><img src="mark-bone.webp" alt="" width="240" height="326" loading="lazy"><p><b>Fructify</b><span>Cultivate growth, engineer success.</span></p></div><p>Fructify LLC<br>Mike Farley<br>Danvers, Massachusetts</p><p><a href="mailto:info@fructifyme.com">info@fructifyme.com</a><br><a href="tel:+19788800953">978-880-0953</a></p><p><a href="smartsheet.html">Smartsheet</a><br><a href="apps-script.html">Google Apps Script</a><br><a href="ai-setup.html">AI setup and training</a></p><p><a href="work.html">Work</a><br><a href="answers.html">Answers</a><br><a href="about.html">About</a></p></footer>
+
+<script>
+// Paste the Apps Script web app URL here after deploying. Empty = demo times, nothing is booked.
+var BOOKING_URL = 'https://script.google.com/macros/s/AKfycbwXpAs5XIrfLEeNs-p2zNgUJLm1hf_m75o4e3ivK8KGZrEPXjFXojphvQL13tzYwsBs0w/exec';
+
+var TZ = 'America/New_York';
+var state = { slots: [], day: null, start: null };
+var $ = function (id) { return document.getElementById(id); };
+var fmt = function (d, o) { return new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: TZ }, o)).format(d); };
+var dayKey = function (d) { return fmt(d, { year: 'numeric', month: '2-digit', day: '2-digit' }); };
+
+function demoSlots() {
+  var out = [], now = new Date();
+  for (var i = 1; i <= 21; i++) {
+    var d = new Date(now.getTime() + i * 864e5), wd = fmt(d, { weekday: 'short' });
+    if (['Tue', 'Wed', 'Thu', 'Fri'].indexOf(wd) === -1) continue;
+    var ymd = fmt(d, { year: 'numeric', month: '2-digit', day: '2-digit' }).split('/');
+    [9, 9.5, 10, 10.5, 11, 11.5].forEach(function (h, j) {
+      if ((i + j) % 3 === 0) return;
+      var hh = Math.floor(h), mm = h % 1 ? 30 : 0;
+      out.push(new Date(ymd[2] + '-' + ymd[0] + '-' + ymd[1] + 'T' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ':00-05:00').toISOString());
+    });
+  }
+  return out;
+}
+
+function load() {
+  if (!BOOKING_URL) { show(demoSlots()); return; }
+  fetch(BOOKING_URL + '?action=slots').then(function (r) { return r.json(); })
+    .then(function (j) { if (!j.ok) throw 0; show(j.slots); })
+    .catch(function () { $('times').innerHTML = '<p class="empty">Couldn’t load open times. Email <a href="mailto:info@fructifyme.com">info@fructifyme.com</a> and I’ll find one.</p>'; });
+}
+
+function show(list) {
+  state.slots = list.map(function (s) { return new Date(s); });
+  var days = [], seen = {};
+  state.slots.forEach(function (d) { var k = dayKey(d); if (!seen[k]) { seen[k] = 1; days.push(d); } });
+  var box = $('days'); box.innerHTML = '';
+  if (!days.length) { $('times').innerHTML = '<p class="empty">No open times in the next three weeks. Email <a href="mailto:info@fructifyme.com">info@fructifyme.com</a>.</p>'; return; }
+  days.forEach(function (d, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<small>' + fmt(d, { weekday: 'short' }) + '</small><b>' + fmt(d, { day: 'numeric' }) + '</b><small>' + fmt(d, { month: 'short' }) + '</small>';
+    b.onclick = function () { pickDay(dayKey(d), b); };
+    box.appendChild(b);
+    if (i === 0) pickDay(dayKey(d), b);
+  });
+}
+
+function pickDay(k, btn) {
+  state.day = k; state.start = null; $('form').hidden = true;
+  [].forEach.call($('days').children, function (c) { c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'); });
+  var t = $('times'); t.innerHTML = '';
+  state.slots.filter(function (d) { return dayKey(d) === k; }).forEach(function (d) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'time'; b.setAttribute('aria-pressed', 'false');
+    b.textContent = fmt(d, { hour: 'numeric', minute: '2-digit' });
+    b.onclick = function () {
+      state.start = d;
+      [].forEach.call(t.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      $('chosen').textContent = 'Call on ' + fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmt(d, { hour: 'numeric', minute: '2-digit' }) + ' Eastern.';
+      $('form').hidden = false; $('name').focus();
+    };
+    t.appendChild(b);
+  });
+}
+
+var MSG = { name: 'Please add your name.', email: 'That email doesn’t look right.', phone: 'Please add a phone number with area code.', pain: 'Tell me which spreadsheet or process hurts most.', taken: 'Someone just took that time. Please pick another.', busy: 'Busy for a moment. Please try again.', time: 'Please pick a time.', invalid: 'Something went wrong. Please try again or email info@fructifyme.com.' };
+
+$('form').onsubmit = function (e) {
+  e.preventDefault();
+  var f = e.target, err = $('error'); err.hidden = true;
+  var body = { start: state.start && state.start.toISOString() };
+  ['name', 'company', 'phone', 'email', 'business', 'pain', 'tools', 'website'].forEach(function (n) { body[n] = f[n].value; });
+  var fail = function (code) { err.textContent = MSG[code] || MSG.invalid; err.hidden = false; $('submit').disabled = false; if (code === 'taken') load(); };
+  if (!body.name.trim()) return fail('name');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email.trim())) return fail('email');
+  if (body.phone.replace(/\D/g, '').length < 10) return fail('phone');
+  if (!body.pain.trim()) return fail('pain');
+  $('submit').disabled = true;
+  var finish = function () {
+    $('picker').hidden = true; $('done').hidden = false;
+    $('doneWhen').textContent = fmt(state.start, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + fmt(state.start, { hour: 'numeric', minute: '2-digit' }) + ' Eastern';
+    $('donePhone').textContent = body.phone; $('doneEmail').textContent = body.email;
+  };
+  if (!BOOKING_URL) { setTimeout(finish, 400); return; }
+  fetch(BOOKING_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j.ok) finish(); else fail(j.error); })
+    .catch(function () { fail('invalid'); });
+};
+
+load();
+</script>
+<script>{try{const n=sessionStorage.getItem('fructify_note'),t=document.getElementById('pain');if(n&&t&&!t.value)t.value=n.replace(/^Came from: /,'')}catch(e){}}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="header.js?v=10"></script>
+</body>
+</html>
